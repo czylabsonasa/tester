@@ -3,7 +3,5 @@
 source ../../daemon.sh
 
 off toFrontX
-killall toFrontX
 off fromFrontX
-killall fromFrontX
 

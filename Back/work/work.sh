@@ -3,14 +3,14 @@ declare -r work=${base}"/work"
 
 declare -r cpMethod="cp"
 
-declare tarF 
-declare subId 
-declare problemId 
-declare problemName 
-declare userId 
-declare userName 
-declare langName 
-declare xCode 
+declare tarF
+declare subId
+declare problemId
+declare problemName
+declare userId
+declare userName
+declare langName
+declare xCode
 
 declare compC
 declare runC
@@ -25,7 +25,7 @@ declare verdict="_"
 
 
 function pre {
-echo "tarF="${tarF}
+  echo "pre: tarF="${tarF}
   verdict="IE"
   cp "fromFront/"${tarF} ${base}"/sub"
   rm -rf testBed/*
@@ -58,6 +58,7 @@ echo "tarF="${tarF}
 }
 
 function compile {
+  echo "compile"
   cd testBed
   declare compC="_"
   confP=${base}"/lang/"${langName}"/config"
@@ -86,6 +87,7 @@ function compile {
 }
 
 function run {
+  echo "run"
   cd testBed
   source limit
   verdict="_"
@@ -173,6 +175,7 @@ function run {
 
 
 function post {
+  echo "post"
   cd testBed
   echo "procEnd="\"$(date)\" >> ${subId}"_res"
   cp ${subId}"_res" ${base}"/sub"
